@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azeghor — Yapay Zekâ Tabanlı Borsa Analiz Botu</title>
+  <meta name="description" content="Azeghor, yapay zekâ ile piyasaları gerçek zamanlı analiz eder, sinyaller üretir ve daha akıllı kararlar vermeni sağlar. Erken erişim için kaydol." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Background layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="Azeghor">
+        <span class="brand-mark">A</span>
+        <span class="brand-name">azeghor</span>
+      </a>
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#features">Özellikler</a>
+        <a href="#how">Nasıl çalışır</a>
+        <a href="#pricing">Fiyatlandırma</a>
+        <a href="#faq">SSS</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#" class="btn btn-ghost">Giriş yap</a>
+        <a href="#access" class="btn btn-primary">Erken erişim</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-orb">
+        <canvas id="orb"></canvas>
+      </div>
+
+      <div class="hero-content">
+        <span class="pill">
+          <span class="pill-dot"></span>
+          Yapay zekâ destekli piyasa analizi
+        </span>
+        <h1 class="hero-title">
+          Erken erişim<span class="accent">.</span>
+        </h1>
+        <p class="hero-sub">
+          Azeghor; hisse, kripto ve endeksleri gerçek zamanlı tarar, yapay zekâ ile
+          sinyal üretir ve riskini yönetmene yardım eder. Daha akıllı al-sat,
+          tek bir akışta.
+        </p>
+
+        <form class="access-form" id="accessForm" novalidate>
+          <input type="email" id="email" class="access-input" placeholder="E-posta adresin" autocomplete="email" required />
+          <button type="submit" class="btn btn-primary btn-lg">Listeye katıl</button>
+        </form>
+        <p class="form-note" id="formNote">Spam yok. İstediğin zaman çıkabilirsin.</p>
+
+        <div class="hero-stats">
+          <div><strong>120K+</strong><span>Analiz edilen sembol</span></div>
+          <div><strong>40ms</strong><span>Sinyal gecikmesi</span></div>
+          <div><strong>%99.9</strong><span>Çalışma süresi</span></div>
+        </div>
+      </div>
+
+      <div class="hero-fade" aria-hidden="true"></div>
+    </section>
+
+    <!-- Logos / trust -->
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>BIST 100</span><span>NASDAQ</span><span>NYSE</span><span>BINANCE</span>
+        <span>FOREX</span><span>S&amp;P 500</span><span>BIST 100</span><span>NASDAQ</span>
+        <span>NYSE</span><span>BINANCE</span><span>FOREX</span><span>S&amp;P 500</span>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="section-head">
+        <span class="eyebrow">Özellikler</span>
+        <h2>Piyasayı yapay zekâ ile <span class="accent">oku</span>.</h2>
+        <p>Veriyi sinyale, sinyali karara çeviren uçtan uca bir analiz motoru.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card card-lg">
+          <div class="card-icon">📈</div>
+          <h3>Gerçek zamanlı sinyaller</h3>
+          <p>Fiyat hareketi, hacim ve momentum verisini saniyeler içinde tarar; al/sat/bekle sinyallerini güven skoruyla sunar.</p>
+          <div class="signal-row">
+            <span class="tag tag-buy">AL · 86%</span>
+            <span class="tag tag-hold">BEKLE · 61%</span>
+            <span class="tag tag-sell">SAT · 78%</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🧠</div>
+          <h3>AI tahmin modeli</h3>
+          <p>Geçmiş veriyle eğitilmiş modeller, kısa ve orta vadeli senaryoları olasılıklarıyla gösterir.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🛡️</div>
+          <h3>Risk yönetimi</h3>
+          <p>Pozisyon büyüklüğü, stop-loss ve maksimum drawdown önerileriyle sermayeni korur.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🔔</div>
+          <h3>Akıllı uyarılar</h3>
+          <p>Telegram, e-posta ve web push ile sadece senin için anlamlı olan hareketlerde haber verir.</p>
+        </article>
+
+        <article class="card card-wide">
+          <div class="card-icon">🧩</div>
+          <h3>Portföy zekâsı</h3>
+          <p>Tüm varlıklarını tek panelde toplar; korelasyon, çeşitlendirme ve performans içgörüleri çıkarır.</p>
+          <div class="portfolio-bars">
+            <span style="--h:60%"></span><span style="--h:85%"></span><span style="--h:45%"></span>
+            <span style="--h:72%"></span><span style="--h:95%"></span><span style="--h:38%"></span>
+            <span style="--h:68%"></span><span style="--h:80%"></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how">
+      <div class="section-head">
+        <span class="eyebrow">Nasıl çalışır</span>
+        <h2>Üç adımda <span class="accent">canlı analiz</span>.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-no">01</span>
+          <h3>Bağla</h3>
+          <p>İzlemek istediğin piyasaları ve sembolleri seç. Azeghor veri akışını anında başlatır.</p>
+        </div>
+        <div class="step">
+          <span class="step-no">02</span>
+          <h3>Analiz et</h3>
+          <p>AI motoru fiyat, hacim ve haber verisini işleyerek güven skorlu sinyaller üretir.</p>
+        </div>
+        <div class="step">
+          <span class="step-no">03</span>
+          <h3>Harekete geç</h3>
+          <p>Uyarıları al, senaryoları gör, riskini yönet ve kararını ver.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="section-head">
+        <span class="eyebrow">Fiyatlandırma</span>
+        <h2>Sana uygun <span class="accent">planı</span> seç.</h2>
+        <p>Ücretsiz başla, hazır olduğunda yükselt.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <h3 class="plan-name">Free</h3>
+          <div class="plan-price">₺0<span>/ay</span></div>
+          <ul class="plan-feats">
+            <li>5 sembol takibi</li>
+            <li>Temel sinyaller</li>
+            <li>Günlük 10 analiz</li>
+            <li>E-posta uyarıları</li>
+          </ul>
+          <a href="#access" class="btn btn-outline btn-block">Başla</a>
+        </article>
+
+        <article class="plan plan-featured">
+          <span class="plan-badge">En popüler</span>
+          <h3 class="plan-name">Pro</h3>
+          <div class="plan-price">₺499<span>/ay</span></div>
+          <ul class="plan-feats">
+            <li>Sınırsız sembol</li>
+            <li>AI tahmin modeli</li>
+            <li>Gerçek zamanlı sinyaller</li>
+            <li>Telegram + web push</li>
+            <li>Risk yönetimi araçları</li>
+          </ul>
+          <a href="#access" class="btn btn-primary btn-block">Pro'ya geç</a>
+        </article>
+
+        <article class="plan">
+          <h3 class="plan-name">Premium</h3>
+          <div class="plan-price">₺1.299<span>/ay</span></div>
+          <ul class="plan-feats">
+            <li>Pro'daki her şey</li>
+            <li>Portföy zekâsı</li>
+            <li>API erişimi</li>
+            <li>Öncelikli destek</li>
+          </ul>
+          <a href="#access" class="btn btn-outline btn-block">İletişime geç</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="access">
+      <div class="cta-card">
+        <h2>Azeghor'a <span class="accent">erken erişim</span> al.</h2>
+        <p>Lansman öncesi katılanlara özel avantajlar. Sınırlı kontenjan.</p>
+        <form class="access-form" id="accessForm2" novalidate>
+          <input type="email" class="access-input" placeholder="E-posta adresin" autocomplete="email" required />
+          <button type="submit" class="btn btn-primary btn-lg">Erken erişim iste</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head">
+        <span class="eyebrow">SSS</span>
+        <h2>Sık sorulan <span class="accent">sorular</span>.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Azeghor yatırım tavsiyesi veriyor mu?</summary>
+          <p>Hayır. Azeghor bir analiz ve karar destek aracıdır; ürettiği sinyaller yatırım tavsiyesi değildir. Kararların sorumluluğu sana aittir.</p>
+        </details>
+        <details>
+          <summary>Hangi piyasaları destekliyor?</summary>
+          <p>BIST, ABD borsaları (NASDAQ/NYSE), başlıca kripto borsaları ve forex çiftleri desteklenmektedir. Liste sürekli genişliyor.</p>
+        </details>
+        <details>
+          <summary>Verilerim güvende mi?</summary>
+          <p>Tüm bağlantılar şifrelenir, API anahtarların hiçbir zaman üçüncü taraflarla paylaşılmaz.</p>
+        </details>
+        <details>
+          <summary>Ücretsiz plan gerçekten ücretsiz mi?</summary>
+          <p>Evet. Free plan süresiz ücretsizdir, kredi kartı gerekmez.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">A</span>
+        <span class="brand-name">azeghor</span>
+        <p>Yapay zekâ tabanlı borsa analiz botu.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Ürün</h4>
+          <a href="#features">Özellikler</a>
+          <a href="#pricing">Fiyatlandırma</a>
+          <a href="#access">Erken erişim</a>
+        </div>
+        <div>
+          <h4>Şirket</h4>
+          <a href="#">Hakkımızda</a>
+          <a href="#">İletişim</a>
+          <a href="#">Blog</a>
+        </div>
+        <div>
+          <h4>Yasal</h4>
+          <a href="#">Gizlilik</a>
+          <a href="#">Kullanım şartları</a>
+          <a href="#">Sorumluluk reddi</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Azeghor. Tüm hakları saklıdır.</span>
+      <span class="disclaimer">Yatırım tavsiyesi değildir.</span>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
