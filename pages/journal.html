@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azeghor · Trading Journal</title>
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body data-page="journal" data-depth="1">
+  <canvas id="ambient"></canvas>
+  <div class="bg-cathedral"></div><div class="bg-arches"></div><div class="bg-grain"></div><div class="bg-vignette"></div>
+
+  <div class="shell"><div class="stage"><main class="content">
+
+    <div class="page-head reveal">
+      <span class="eyebrow">The Book of Remembrance</span>
+      <h1>Trading Journal</h1>
+      <p class="lead">Every entry inscribed with intent and consequence — that the mind may learn what the market teaches.</p>
+    </div>
+
+    <div class="grid cols-4" style="margin-bottom:18px">
+      <div class="glass kpi lift refract reveal"><div class="label">Entries</div><div class="value"><span data-count="148" data-dec="0">0</span></div></div>
+      <div class="glass kpi lift refract reveal"><div class="label">Win Rate</div><div class="value"><span data-count="64" data-dec="0" data-suf="%">0</span></div><div class="delta up">▲ disciplined</div></div>
+      <div class="glass kpi lift refract reveal"><div class="label">Avg RR Realised</div><div class="value">2.4</div></div>
+      <div class="glass kpi lift refract reveal"><div class="label">Top Mistake</div><div class="value" style="font-size:1.15rem">Early exit</div></div>
+    </div>
+
+    <div class="glass panel reveal" style="margin-bottom:18px; display:flex; gap:14px; align-items:center; flex-wrap:wrap">
+      <div class="field" style="flex:1; min-width:240px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" placeholder="Search entries, lessons, mistakes…" data-filter="#journalGrid" />
+      </div>
+      <div class="seg" id="filterSeg">
+        <button class="seg-btn active" data-f="all">All</button>
+        <button class="seg-btn" data-f="win">Wins</button>
+        <button class="seg-btn" data-f="loss">Losses</button>
+        <button class="seg-btn" data-f="eurusd">EURUSD</button>
+        <button class="seg-btn" data-f="xauusd">XAUUSD</button>
+      </div>
+      <button class="btn btn-primary">＋ New Entry</button>
+    </div>
+
+    <div class="grid cols-3" id="journalGrid"></div>
+
+  </main></div></div>
+
+  <style>
+    .seg { display:inline-flex; background:rgba(0,0,0,0.3); border:1px solid var(--glass-border); border-radius:999px; padding:3px; flex-wrap:wrap; }
+    .seg-btn { padding:6px 14px; border-radius:999px; font-size:0.78rem; color:var(--muted); transition:all .35s var(--ease); }
+    .seg-btn.active { background:linear-gradient(120deg, rgba(192,24,49,0.85), rgba(93,19,34,0.85)); color:var(--moonlight); }
+    .jcard { padding:0; overflow:hidden; }
+    .jshot { height:140px; position:relative; background:linear-gradient(135deg, var(--gunmetal), var(--obsidian)); }
+    .jshot canvas { position:absolute; inset:0; width:100%; height:100%; }
+    .jshot .ribbon { position:absolute; top:12px; left:12px; }
+    .jshot .rr { position:absolute; bottom:12px; right:12px; }
+    .jbody { padding:16px 18px 18px; }
+    .jbody h4 { font-family:'Cinzel'; font-size:0.95rem; letter-spacing:0.08em; color:var(--moonlight); margin-bottom:8px; display:flex; justify-content:space-between; }
+    .jrow { display:flex; gap:18px; font-size:0.8rem; color:var(--muted); margin-bottom:12px; }
+    .jrow b { color:var(--ink); }
+    .jnote { font-family:'Cormorant Garamond'; font-size:1.02rem; font-style:italic; color:var(--ink-dim); border-left:2px solid var(--gold); padding-left:12px; margin-bottom:10px; }
+    .jpsy { display:flex; gap:6px; flex-wrap:wrap; }
+  </style>
+
+  <script src="../js/core.js"></script>
+  <script>
+    const entries = [
+      { sym:'EURUSD', res:'win', date:'18 Jun', rr:'+3.1R', entry:'1.0824', exit:'1.0918', psych:['Patient','Confident'], note:'Waited for the London sweep, entered on the FVG retest. Textbook continuation.', lesson:'Trusting structure over impulse paid off.', mistake:'—', tone:'bull' },
+      { sym:'XAUUSD', res:'loss', date:'17 Jun', rr:'−1.0R', entry:'2401.0', exit:'2412.0', psych:['Impatient'], note:'Front-ran the setup before NY open. Stopped on the spike.', lesson:'Respect the session clock.', mistake:'Early entry', tone:'bear' },
+      { sym:'EURUSD', res:'win', date:'16 Jun', rr:'+2.2R', entry:'1.0788', exit:'1.0846', psych:['Calm'], note:'Order block held cleanly. Scaled out into target.', lesson:'Partial profits reduce the urge to meddle.', mistake:'—', tone:'bull' },
+      { sym:'XAUUSD', res:'win', date:'15 Jun', rr:'+3.8R', entry:'2360.0', exit:'2418.0', psych:['Disciplined','Calm'], note:'Liquidity grab below Asian low, reversed hard. Best read of the week.', lesson:'Sweeps precede the real move.', mistake:'—', tone:'bull' },
+      { sym:'EURUSD', res:'loss', date:'14 Jun', rr:'−1.0R', entry:'1.0905', exit:'1.0931', psych:['Greedy'], note:'Chased an extended move with no confluence.', lesson:'No setup, no trade.', mistake:'FOMO', tone:'bear' },
+      { sym:'XAUUSD', res:'win', date:'13 Jun', rr:'+1.9R', entry:'2388.0', exit:'2353.0', psych:['Focused'], note:'Clean MSS short into prior day low.', lesson:'Trade with the structural shift.', mistake:'Exited early', tone:'bear' },
+    ];
+    document.addEventListener('sanctum:ready', () => {
+      const grid = document.getElementById('journalGrid');
+      grid.innerHTML = entries.map((e,i)=>`
+        <article class="glass jcard lift refract reveal" data-row data-res="${e.res}" data-sym="${e.sym.toLowerCase()}">
+          <div class="jshot">
+            <canvas id="jc${i}"></canvas>
+            <span class="ribbon badge ${e.tone}">${e.sym}</span>
+            <span class="rr badge ${e.res==='win'?'bull':'bear'}">${e.rr}</span>
+          </div>
+          <div class="jbody">
+            <h4>${e.sym} · ${e.res==='win'?'Win':'Loss'}<span class="muted" style="font-family:Inter;font-weight:400;font-size:0.8rem">${e.date}</span></h4>
+            <div class="jrow"><span>Entry <b>${e.entry}</b></span><span>Exit <b>${e.exit}</b></span><span>Mistake <b class="${e.mistake==='—'?'':'crimson'}">${e.mistake}</b></span></div>
+            <p class="jnote">“${e.note}”</p>
+            <div class="jrow" style="margin-bottom:10px"><span>Lesson — <b class="dim">${e.lesson}</b></span></div>
+            <div class="jpsy">${e.psych.map(p=>`<span class="badge violet">${p}</span>`).join('')}</div>
+          </div>
+        </article>`).join('');
+      entries.forEach((e,i)=>{
+        const up=e.tone==='bull';
+        const data=Array.from({length:28},(_,k)=> 50 + (up?k:-k)*1.2 + Math.sin(k/2)*6 + (Math.random()-0.5)*5);
+        SANCTUM.line(document.getElementById('jc'+i), data, up?'#4fae8b':'#c45163');
+      });
+      SANCTUM.interactions();
+
+      // category filter
+      const seg=document.getElementById('filterSeg');
+      seg.addEventListener('click',ev=>{ const b=ev.target.closest('.seg-btn'); if(!b)return;
+        seg.querySelectorAll('.seg-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+        const f=b.dataset.f;
+        grid.querySelectorAll('[data-row]').forEach(r=>{
+          const show = f==='all' || (f==='win'&&r.dataset.res==='win') || (f==='loss'&&r.dataset.res==='loss') || (f==='eurusd'&&r.dataset.sym==='eurusd') || (f==='xauusd'&&r.dataset.sym==='xauusd');
+          r.style.display = show?'':'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

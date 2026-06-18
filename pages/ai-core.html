@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azeghor · AI Core</title>
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body data-page="ai-core" data-depth="1">
+  <canvas id="ambient"></canvas>
+  <div class="bg-cathedral"></div><div class="bg-arches"></div><div class="bg-grain"></div><div class="bg-vignette"></div>
+
+  <div class="shell"><div class="stage"><main class="content">
+
+    <div class="page-head reveal">
+      <span class="eyebrow">The Mind</span>
+      <h1>AI Core</h1>
+      <p class="lead">A machine that never sleeps. Every heartbeat of the engine, rendered in glass.</p>
+    </div>
+
+    <!-- Core orb + vital signs -->
+    <div class="grid" style="grid-template-columns: 1.1fr 1fr 1fr; align-items:stretch">
+      <div class="glass sheen panel lift refract reveal" style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:300px">
+        <div class="panel-head" style="width:100%"><h3>Engine State</h3><span class="badge bull"><span class="dot live"></span> Online</span></div>
+        <div class="core-orb"><canvas id="orb" style="width:200px;height:200px"></canvas></div>
+        <div class="serif" style="font-size:1.3rem; color:var(--ink); margin-top:8px">Cognition nominal</div>
+        <div class="muted" style="font-size:0.82rem">12 models · 4 ensembles · vigil since 412d</div>
+      </div>
+
+      <div class="grid reveal" style="grid-template-rows:1fr 1fr; gap:18px">
+        <div class="glass kpi lift refract"><div class="label">Signal Engine</div><div class="value" style="font-size:1.5rem">Armed</div><div class="delta up">scanning · 3 markets</div></div>
+        <div class="glass kpi lift refract"><div class="label">Latency</div><div class="value"><span data-count="38" data-dec="0" data-suf="ms">0</span></div><div class="delta up">▼ 6ms vs avg</div></div>
+      </div>
+      <div class="grid reveal" style="grid-template-rows:1fr 1fr; gap:18px">
+        <div class="glass kpi lift refract"><div class="label">Memory</div><div class="value"><span data-count="61" data-dec="0" data-suf="%">0</span></div><div class="delta dim">14.2 / 24 GB</div></div>
+        <div class="glass kpi lift refract"><div class="label">Uptime</div><div class="value" style="font-size:1.5rem">99.98%</div><div class="delta up">412d 06h</div></div>
+      </div>
+    </div>
+
+    <!-- Health bars + feeds -->
+    <div class="grid cols-2" style="margin-top:18px">
+      <div class="glass panel lift refract reveal">
+        <div class="panel-head"><h3>Server Health</h3><span class="hint">last 60 minutes</span></div>
+        <div class="meter-list">
+          <div class="meter"><span>CPU load</span><div class="bar"><i style="width:42%"></i></div><b>42%</b></div>
+          <div class="meter"><span>GPU inference</span><div class="bar"><i style="width:68%; --c:var(--steel)"></i></div><b>68%</b></div>
+          <div class="meter"><span>Memory</span><div class="bar"><i style="width:61%; --c:var(--violet)"></i></div><b>61%</b></div>
+          <div class="meter"><span>Disk I/O</span><div class="bar"><i style="width:24%; --c:var(--bull)"></i></div><b>24%</b></div>
+          <div class="meter"><span>Network</span><div class="bar"><i style="width:33%; --c:var(--steel)"></i></div><b>33%</b></div>
+        </div>
+      </div>
+      <div class="glass panel lift refract reveal">
+        <div class="panel-head"><h3>Data Feed Health</h3><span class="badge bull"><span class="dot live"></span> all nominal</span></div>
+        <ul class="feed-list">
+          <li><span class="dot live"></span> EURUSD tick stream <span class="muted mono">18ms</span><b class="bull">healthy</b></li>
+          <li><span class="dot live"></span> XAUUSD tick stream <span class="muted mono">21ms</span><b class="bull">healthy</b></li>
+          <li><span class="dot live"></span> Economic calendar <span class="muted mono">sync</span><b class="bull">healthy</b></li>
+          <li><span class="dot warn"></span> News sentiment <span class="muted mono">202ms</span><b class="gold">degraded</b></li>
+          <li><span class="dot live"></span> Liquidity oracle <span class="muted mono">44ms</span><b class="bull">healthy</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Process monitor -->
+    <div class="glass panel lift reveal" style="margin-top:18px">
+      <div class="panel-head"><h3>Process Monitor</h3><span class="hint">real-time</span></div>
+      <table class="tbl">
+        <thead><tr><th>Process</th><th>Status</th><th>CPU</th><th>Mem</th><th>Cycles</th><th>Last beat</th></tr></thead>
+        <tbody>
+          <tr><td><b>signal.engine</b></td><td><span class="badge bull">running</span></td><td class="mono">18%</td><td class="mono">2.1 GB</td><td class="mono">1.2M</td><td class="muted">now</td></tr>
+          <tr><td><b>structure.parser</b></td><td><span class="badge bull">running</span></td><td class="mono">9%</td><td class="mono">880 MB</td><td class="mono">640K</td><td class="muted">now</td></tr>
+          <tr><td><b>liquidity.oracle</b></td><td><span class="badge bull">running</span></td><td class="mono">14%</td><td class="mono">1.4 GB</td><td class="mono">410K</td><td class="muted">1s ago</td></tr>
+          <tr><td><b>regime.classifier</b></td><td><span class="badge violet">thinking</span></td><td class="mono">31%</td><td class="mono">3.0 GB</td><td class="mono">88K</td><td class="muted">now</td></tr>
+          <tr><td><b>risk.guardian</b></td><td><span class="badge bull">running</span></td><td class="mono">4%</td><td class="mono">320 MB</td><td class="mono">2.0M</td><td class="muted">now</td></tr>
+          <tr><td><b>news.sentiment</b></td><td><span class="badge gold">throttled</span></td><td class="mono">2%</td><td class="mono">210 MB</td><td class="mono">51K</td><td class="muted">3s ago</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main></div></div>
+
+  <style>
+    .core-orb { position:relative; margin:6px 0; }
+    .meter-list { display:flex; flex-direction:column; gap:16px; }
+    .meter { display:grid; grid-template-columns:120px 1fr 44px; align-items:center; gap:14px; font-size:0.85rem; color:var(--muted); }
+    .meter b { color:var(--ink); text-align:right; font-variant-numeric:tabular-nums; }
+    .bar { height:7px; border-radius:999px; background:rgba(0,0,0,0.35); overflow:hidden; }
+    .bar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg, var(--crimson), var(--c, var(--crimson))); box-shadow:0 0 12px rgba(192,24,49,0.4); animation:fillbar 1.3s var(--ease) backwards; }
+    @keyframes fillbar { from { width:0 !important; } }
+    .feed-list, .feed-list li { list-style:none; }
+    .feed-list { display:flex; flex-direction:column; gap:14px; }
+    .feed-list li { display:flex; align-items:center; gap:10px; font-size:0.88rem; color:var(--ink-dim); }
+    .feed-list li b { margin-left:auto; }
+    @media (max-width:980px){ .grid[style*="1.1fr"]{ grid-template-columns:1fr !important; } }
+  </style>
+
+  <script src="../js/core.js"></script>
+  <script>
+    document.addEventListener('sanctum:ready', () => {
+      // breathing neural orb
+      const cv=document.getElementById('orb'), ctx=cv.getContext('2d');
+      const dpr=Math.min(devicePixelRatio||1,2), r=cv.getBoundingClientRect();
+      cv.width=r.width*dpr; cv.height=r.height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      const W=r.width,H=r.height,cx=W/2,cy=H/2; let t=0;
+      const nodes=Array.from({length:42},()=>({a:Math.random()*7,rr:30+Math.random()*60,sp:0.2+Math.random()*0.6}));
+      (function f(){ t+=0.012; ctx.clearRect(0,0,W,H);
+        const pulse=1+Math.sin(t*1.6)*0.06;
+        const g=ctx.createRadialGradient(cx,cy,0,cx,cy,80*pulse);
+        g.addColorStop(0,'rgba(192,24,49,0.35)'); g.addColorStop(0.5,'rgba(123,107,214,0.10)'); g.addColorStop(1,'transparent');
+        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,80*pulse,0,7); ctx.fill();
+        ctx.strokeStyle='rgba(201,168,106,0.25)';
+        nodes.forEach((n,i)=>{ const x=cx+Math.cos(n.a+t*n.sp)*n.rr*pulse, y=cy+Math.sin(n.a+t*n.sp)*n.rr*pulse;
+          if(i%3===0){ const m=nodes[(i+5)%nodes.length]; const x2=cx+Math.cos(m.a+t*m.sp)*m.rr*pulse, y2=cy+Math.sin(m.a+t*m.sp)*m.rr*pulse;
+            ctx.lineWidth=0.5; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x2,y2); ctx.stroke(); }
+          ctx.fillStyle='rgba(243,241,234,'+(0.4+0.4*Math.sin(t*2+i))+')'; ctx.beginPath(); ctx.arc(x,y,1.6,0,7); ctx.fill();
+        });
+        ctx.strokeStyle='rgba(243,241,234,0.5)'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(cx,cy,8*pulse,0,7); ctx.stroke();
+        requestAnimationFrame(f);
+      })();
+    });
+  </script>
+</body>
+</html>

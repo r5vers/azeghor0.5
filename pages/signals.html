@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azeghor · Live Signals</title>
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body data-page="signals" data-depth="1">
+  <canvas id="ambient"></canvas>
+  <div class="bg-cathedral"></div><div class="bg-arches"></div><div class="bg-grain"></div><div class="bg-vignette"></div>
+
+  <div class="shell"><div class="stage"><main class="content">
+
+    <div class="page-head reveal">
+      <span class="eyebrow">Edicts of the Engine</span>
+      <h1>Live Signal Center</h1>
+      <p class="lead">Each signal a deliberate verdict — weighed by structure, liquidity and regime before it is ever spoken.</p>
+    </div>
+
+    <div class="grid cols-4" style="margin-bottom:18px">
+      <div class="glass kpi lift refract reveal"><div class="label"><span class="dot live"></span> Active</div><div class="value"><span data-count="3" data-dec="0">0</span></div></div>
+      <div class="glass kpi lift refract reveal"><div class="label">Avg Probability</div><div class="value"><span data-count="81" data-dec="0" data-suf="%">0</span></div></div>
+      <div class="glass kpi lift refract reveal"><div class="label">Avg RR</div><div class="value">1 : 3.0</div></div>
+      <div class="glass kpi lift refract reveal"><div class="label">Today's Verdicts</div><div class="value"><span data-count="11" data-dec="0">0</span></div></div>
+    </div>
+
+    <div class="grid cols-3" id="signalGrid">
+      <!-- Signal cards injected -->
+    </div>
+
+  </main></div></div>
+
+  <style>
+    .sig { padding:0; overflow:hidden; }
+    .sig-top { display:flex; align-items:center; justify-content:space-between; padding:18px 20px 14px; }
+    .sig-sym { display:flex; align-items:center; gap:12px; }
+    .sig-sym .s { font-family:'Cinzel'; font-size:1.15rem; letter-spacing:0.1em; color:var(--moonlight); }
+    .sig-quality { display:flex; gap:3px; }
+    .sig-quality i { width:6px; height:14px; border-radius:2px; background:rgba(255,255,255,0.12); }
+    .sig-quality i.on { background:linear-gradient(var(--gold), #8a6f3e); box-shadow:0 0 8px rgba(201,168,106,0.5); }
+    .sig-chart { height:96px; position:relative; }
+    .sig-body { padding:16px 20px 20px; }
+    .sig-levels { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:14px; }
+    .sig-levels div { background:rgba(0,0,0,0.25); border:1px solid var(--glass-border); border-radius:10px; padding:9px 11px; }
+    .sig-levels span { font-size:0.66rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); display:block; }
+    .sig-levels b { font-family:'Inter'; font-size:0.96rem; color:var(--ink); font-variant-numeric:tabular-nums; }
+    .sig-meta { display:flex; align-items:center; justify-content:space-between; font-size:0.78rem; color:var(--muted); border-top:1px solid var(--glass-border); padding-top:12px; }
+    .prob-bar { height:5px; border-radius:999px; background:rgba(0,0,0,0.35); overflow:hidden; margin:4px 0 14px; }
+    .prob-bar i { display:block; height:100%; border-radius:999px; }
+  </style>
+
+  <script src="../js/core.js"></script>
+  <script>
+    const signals = [
+      { sym:'EURUSD', dir:'LONG', tone:'bull', entry:'1.0864', sl:'1.0808', tp:'1.0992', rr:'3.2', prob:87, q:5, sess:'London', ago:'4m ago', base:1.086, vol:0.004 },
+      { sym:'XAUUSD', dir:'SHORT', tone:'bear', entry:'2387.4', sl:'2401.0', tp:'2348.0', rr:'2.9', prob:79, q:4, sess:'London·NY', ago:'12m ago', base:2387, vol:4 },
+      { sym:'EURUSD', dir:'LONG', tone:'bull', entry:'1.0851', sl:'1.0822', tp:'1.0931', rr:'2.8', prob:76, q:4, sess:'New York', ago:'31m ago', base:1.085, vol:0.0035 },
+      { sym:'XAUUSD', dir:'LONG', tone:'bull', entry:'2372.0', sl:'2358.0', tp:'2418.0', rr:'3.3', prob:72, q:3, sess:'Asia', ago:'1h ago', base:2372, vol:3.4 },
+      { sym:'EURUSD', dir:'SHORT', tone:'bear', entry:'1.0902', sl:'1.0928', tp:'1.0832', rr:'2.7', prob:69, q:3, sess:'London', ago:'2h ago', base:1.0902, vol:0.0038 },
+      { sym:'XAUUSD', dir:'SHORT', tone:'bear', entry:'2399.0', sl:'2412.0', tp:'2360.0', rr:'3.0', prob:83, q:5, sess:'New York', ago:'3h ago', base:2399, vol:3.8 },
+    ];
+    const colFor = t => t==='bull' ? '#4fae8b' : '#c45163';
+    document.addEventListener('sanctum:ready', () => {
+      const grid = document.getElementById('signalGrid');
+      grid.innerHTML = signals.map((s,i)=>`
+        <article class="glass sig lift refract reveal">
+          <div class="sig-top">
+            <div class="sig-sym">
+              <span class="badge ${s.tone}">${s.dir==='LONG'?'▲':'▼'} ${s.dir}</span>
+              <span class="s">${s.sym}</span>
+            </div>
+            <div class="sig-quality" title="signal quality">${Array.from({length:5},(_,k)=>`<i class="${k<s.q?'on':''}"></i>`).join('')}</div>
+          </div>
+          <div class="sig-chart"><canvas id="sc${i}" style="width:100%;height:100%"></canvas></div>
+          <div class="sig-body">
+            <div class="sig-levels">
+              <div><span>Entry</span><b>${s.entry}</b></div>
+              <div><span>Stop</span><b style="color:#e0697a">${s.sl}</b></div>
+              <div><span>Target</span><b style="color:#8fe0c2">${s.tp}</b></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--muted)"><span>Probability</span><b class="dim">${s.prob}%</b></div>
+            <div class="prob-bar"><i style="width:${s.prob}%;background:linear-gradient(90deg,${colFor(s.tone)},${colFor(s.tone)}88);box-shadow:0 0 10px ${colFor(s.tone)}66"></i></div>
+            <div class="sig-meta">
+              <span>RR <b class="gold">1 : ${s.rr}</b></span>
+              <span>${s.sess}</span>
+              <span>${s.ago}</span>
+            </div>
+          </div>
+        </article>`).join('');
+      signals.forEach((s,i)=>{
+        const data = Array.from({length:30},(_,k)=> s.base + Math.sin(k/3)*s.vol*(s.tone==='bull'?1:-1) + (Math.random()-0.5)*s.vol);
+        SANCTUM.line(document.getElementById('sc'+i), data, colFor(s.tone));
+      });
+      SANCTUM.interactions();
+    });
+  </script>
+</body>
+</html>

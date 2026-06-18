@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azeghor · Analytics</title>
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body data-page="analytics" data-depth="1">
+  <canvas id="ambient"></canvas>
+  <div class="bg-cathedral"></div><div class="bg-arches"></div><div class="bg-grain"></div><div class="bg-vignette"></div>
+
+  <div class="shell"><div class="stage"><main class="content">
+
+    <div class="page-head reveal">
+      <span class="eyebrow">Measure of the Discipline</span>
+      <h1>Analytics</h1>
+      <p class="lead">Performance laid bare — not vanity metrics, but the honest geometry of an edge over time.</p>
+    </div>
+
+    <div class="grid cols-4" style="margin-bottom:18px">
+      <div class="glass kpi lift refract reveal"><div class="label">Win Rate</div><div class="value"><span data-count="64.2" data-dec="1" data-suf="%">0</span></div><div class="delta up">▲ 3.1% MoM</div></div>
+      <div class="glass kpi lift refract reveal"><div class="label">Profit Factor</div><div class="value"><span data-count="2.31" data-dec="2">0</span></div><div class="delta up">▲ robust</div></div>
+      <div class="glass kpi lift refract reveal"><div class="label">Average RR</div><div class="value"><span data-count="2.4" data-dec="1">0</span></div></div>
+      <div class="glass kpi lift refract reveal"><div class="label">Max Drawdown</div><div class="value crimson"><span data-count="8.4" data-dec="1" data-pre="−" data-suf="%">0</span></div><div class="delta dim">recovered</div></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 320px">
+      <div class="glass sheen panel lift reveal" style="min-height:340px; display:flex; flex-direction:column">
+        <div class="panel-head"><h3>Equity Curve</h3><span class="badge gold">+38.6% YTD</span></div>
+        <div style="flex:1; position:relative; min-height:260px"><canvas id="equity" style="width:100%;height:100%;position:absolute;inset:0"></canvas></div>
+      </div>
+      <div class="glass panel lift refract reveal">
+        <div class="panel-head"><h3>Session Statistics</h3></div>
+        <div class="meter-list">
+          <div class="meter"><span>London</span><div class="bar"><i style="width:71%"></i></div><b>71%</b></div>
+          <div class="meter"><span>New York</span><div class="bar"><i style="width:63%; --c:var(--steel)"></i></div><b>63%</b></div>
+          <div class="meter"><span>Asia</span><div class="bar"><i style="width:48%; --c:var(--violet)"></i></div><b>48%</b></div>
+          <div class="meter"><span>Overlap</span><div class="bar"><i style="width:78%; --c:var(--bull)"></i></div><b>78%</b></div>
+        </div>
+        <div class="divider"></div>
+        <p class="serif" style="color:var(--ink-dim); font-size:1.02rem">The overlap window remains the engine's most fertile ground — discipline rewarded.</p>
+      </div>
+    </div>
+
+    <div class="grid cols-2" style="margin-top:18px">
+      <div class="glass panel lift reveal">
+        <div class="panel-head"><h3>Monthly Returns</h3><span class="hint">last 12</span></div>
+        <div class="months" id="months"></div>
+      </div>
+      <div class="grid cols-2 reveal" style="gap:18px; align-content:start">
+        <div class="glass panel lift refract" style="text-align:center"><div class="panel-head" style="justify-content:center"><h3>By Symbol</h3></div><canvas id="symRing" style="width:130px;height:130px"></canvas><div class="ring-cap">EURUSD edge</div></div>
+        <div class="glass panel lift refract" style="text-align:center"><div class="panel-head" style="justify-content:center"><h3>Consistency</h3></div><canvas id="conRing" style="width:130px;height:130px"></canvas><div class="ring-cap">green weeks</div></div>
+        <div class="glass kpi lift refract span-2" style="display:flex; justify-content:space-around; text-align:center">
+          <div><div class="label">Best Trade</div><div class="value bull" style="font-size:1.4rem">+5.8R</div></div>
+          <div><div class="label">Worst Trade</div><div class="value crimson" style="font-size:1.4rem">−1.0R</div></div>
+          <div><div class="label">Expectancy</div><div class="value gold" style="font-size:1.4rem">+0.9R</div></div>
+        </div>
+      </div>
+    </div>
+
+  </main></div></div>
+
+  <style>
+    .meter-list { display:flex; flex-direction:column; gap:14px; }
+    .meter { display:grid; grid-template-columns:80px 1fr 40px; align-items:center; gap:12px; font-size:0.84rem; color:var(--muted); }
+    .meter b { color:var(--ink); text-align:right; }
+    .bar { height:7px; border-radius:999px; background:rgba(0,0,0,0.35); overflow:hidden; }
+    .bar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--crimson),var(--c,var(--crimson))); box-shadow:0 0 12px rgba(192,24,49,0.4); }
+    .ring-cap { font-size:0.72rem; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; margin-top:8px; }
+    .months { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+    .mo { border-radius:12px; padding:12px 10px; text-align:center; border:1px solid var(--glass-border); }
+    .mo span { font-size:0.66rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); display:block; }
+    .mo b { font-family:'Cinzel'; font-size:0.95rem; }
+  </style>
+
+  <script src="../js/core.js"></script>
+  <script>
+    document.addEventListener('sanctum:ready', () => {
+      const eq = []; let v=100; for(let i=0;i<90;i++){ v += (Math.random()-0.4)*1.6 + 0.4; eq.push(v); }
+      SANCTUM.line(document.getElementById('equity'), eq, '#c9a86a');
+      SANCTUM.ring(document.getElementById('symRing'), 68, '#6f93bd');
+      SANCTUM.ring(document.getElementById('conRing'), 76, '#4fae8b');
+      const mos=['Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'];
+      const vals=[4.2,-2.1,6.8,3.1,-1.4,5.6,2.2,7.1,-0.8,4.9,3.3,8.4];
+      document.getElementById('months').innerHTML = mos.map((m,i)=>{ const up=vals[i]>=0;
+        return `<div class="mo" style="background:${up?'rgba(79,174,139,0.10)':'rgba(196,81,99,0.10)'}"><span>${m}</span><b class="${up?'bull':'bear'}">${up?'+':''}${vals[i]}%</b></div>`;
+      }).join('');
+    });
+  </script>
+</body>
+</html>

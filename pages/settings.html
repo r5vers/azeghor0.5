@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azeghor · Settings</title>
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body data-page="settings" data-depth="1">
+  <canvas id="ambient"></canvas>
+  <div class="bg-cathedral"></div><div class="bg-arches"></div><div class="bg-grain"></div><div class="bg-vignette"></div>
+
+  <div class="shell"><div class="stage"><main class="content">
+
+    <div class="page-head reveal">
+      <span class="eyebrow">The Control Room</span>
+      <h1>Settings</h1>
+      <p class="lead">Tune the sanctum to your hand — its temperament, its voice, and the boundaries of its risk.</p>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="glass panel lift reveal">
+        <div class="panel-head"><h3>Appearance</h3></div>
+        <div class="set-row"><div><b>Theme</b><span>Obsidian cathedral</span></div><div class="seg"><button class="seg-btn active">Obsidian</button><button class="seg-btn">Graphite</button><button class="seg-btn">Burgundy</button></div></div>
+        <div class="set-row"><div><b>Transparency</b><span>Glass opacity & blur</span></div><input type="range" min="0" max="100" value="70" style="max-width:200px"></div>
+        <div class="set-row"><div><b>Animation intensity</b><span>Ambient motion & sheen</span></div><input type="range" min="0" max="100" value="80" style="max-width:200px"></div>
+        <div class="set-row"><div><b>Ambient particles</b><span>Floating embers</span></div><div class="toggle on"></div></div>
+      </div>
+
+      <div class="glass panel lift reveal">
+        <div class="panel-head"><h3>Alerts</h3></div>
+        <div class="set-row"><div><b>Telegram alerts</b><span>Signals & verdicts</span></div><div class="toggle on"></div></div>
+        <div class="set-row"><div><b>Discord alerts</b><span>Channel webhook</span></div><div class="toggle on"></div></div>
+        <div class="set-row"><div><b>Push notifications</b><span>Browser & mobile</span></div><div class="toggle"></div></div>
+        <div class="set-row"><div><b>Email digest</b><span>Daily summary</span></div><div class="toggle on"></div></div>
+        <div class="field" style="margin-top:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="m4 6 8 6 8-6"/></svg><input placeholder="webhook / chat id"></div>
+      </div>
+
+      <div class="glass panel lift reveal">
+        <div class="panel-head"><h3>Risk</h3></div>
+        <div class="set-row"><div><b>Risk per trade</b><span>% of equity</span></div><span class="badge gold mono" id="riskVal">1.0%</span></div>
+        <input type="range" min="0" max="50" value="20" id="riskRange">
+        <div class="set-row" style="margin-top:14px"><div><b>Max daily loss</b><span>circuit breaker</span></div><span class="badge crimson mono">3.0%</span></div>
+        <div class="set-row"><div><b>Max concurrent</b><span>open positions</span></div><span class="badge steel mono">3</span></div>
+        <div class="set-row"><div><b>Auto risk guardian</b><span>halt on breach</span></div><div class="toggle on"></div></div>
+      </div>
+
+      <div class="glass panel lift reveal">
+        <div class="panel-head"><h3>AI Behaviour</h3></div>
+        <div class="set-row"><div><b>AI sensitivity</b><span>signal threshold</span></div><span class="badge violet mono" id="sensVal">Balanced</span></div>
+        <input type="range" min="0" max="100" value="55" id="sensRange">
+        <div class="set-row" style="margin-top:14px"><div><b>Min probability</b><span>suppress weak signals</span></div><span class="badge mono" id="probVal">70%</span></div>
+        <input type="range" min="50" max="95" value="70" id="probRange">
+        <div class="set-row" style="margin-top:14px"><div><b>News awareness</b><span>pause around red folder</span></div><div class="toggle on"></div></div>
+      </div>
+
+      <div class="glass panel lift reveal span-2">
+        <div class="panel-head"><h3>Database & Backup</h3><span class="badge bull"><span class="dot live"></span> last backup 09:28</span></div>
+        <div class="set-row"><div><b>Auto backup</b><span>nightly snapshot to vault</span></div><div class="toggle on"></div></div>
+        <div class="set-row"><div><b>Retention</b><span>history depth</span></div><span class="badge mono">∞ full archive</span></div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px">
+          <button class="btn">⟱ Export archive</button>
+          <button class="btn">⟳ Backup now</button>
+          <button class="btn btn-ghost crimson">Purge logs</button>
+          <div class="spacer" style="flex:1"></div>
+          <button class="btn btn-primary">Save all changes</button>
+        </div>
+      </div>
+    </div>
+
+  </main></div></div>
+
+  <style>
+    .seg { display:inline-flex; background:rgba(0,0,0,0.3); border:1px solid var(--glass-border); border-radius:999px; padding:3px; }
+    .seg-btn { padding:6px 14px; border-radius:999px; font-size:0.78rem; color:var(--muted); transition:all .35s var(--ease); }
+    .seg-btn.active { background:linear-gradient(120deg, rgba(192,24,49,0.85), rgba(93,19,34,0.85)); color:var(--moonlight); }
+    .set-row { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.04); }
+    .set-row:last-of-type { border-bottom:none; }
+    .set-row b { display:block; font-size:0.92rem; color:var(--ink); font-weight:600; }
+    .set-row span { font-size:0.78rem; color:var(--muted); }
+  </style>
+
+  <script src="../js/core.js"></script>
+  <script>
+    document.addEventListener('sanctum:ready', () => {
+      const rr=document.getElementById('riskRange'), rv=document.getElementById('riskVal');
+      rr.oninput=()=>rv.textContent=(rr.value/20).toFixed(1)+'%';
+      const pr=document.getElementById('probRange'), pv=document.getElementById('probVal');
+      pr.oninput=()=>pv.textContent=pr.value+'%';
+      const sr=document.getElementById('sensRange'), sv=document.getElementById('sensVal');
+      sr.oninput=()=>{ const v=+sr.value; sv.textContent = v<33?'Conservative' : v<66?'Balanced' : 'Aggressive'; };
+    });
+  </script>
+</body>
+</html>

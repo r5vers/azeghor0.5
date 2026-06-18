@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azeghor · Liquidity Vault</title>
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body data-page="liquidity" data-depth="1">
+  <canvas id="ambient"></canvas>
+  <div class="bg-cathedral"></div><div class="bg-arches"></div><div class="bg-grain"></div><div class="bg-vignette"></div>
+
+  <div class="shell"><div class="stage"><main class="content">
+
+    <div class="page-head reveal">
+      <span class="eyebrow">Where Hidden Tides Are Read</span>
+      <h1>Liquidity Vault</h1>
+      <p class="lead">Beneath every price lies resting intent — pools of liquidity the engine maps as glowing strata across time.</p>
+    </div>
+
+    <div class="grid cols-4" style="margin-bottom:18px">
+      <div class="glass kpi lift refract reveal"><div class="label">Unswept Pools</div><div class="value"><span data-count="14" data-dec="0">0</span></div><div class="delta dim">8 buy · 6 sell</div></div>
+      <div class="glass kpi lift refract reveal"><div class="label">Priority Target</div><div class="value mono" style="font-size:1.4rem">1.0892</div><div class="delta up">buy-side · strong</div></div>
+      <div class="glass kpi lift refract reveal"><div class="label">Sweeps · 24h</div><div class="value"><span data-count="6" data-dec="0">0</span></div></div>
+      <div class="glass kpi lift refract reveal"><div class="label">Vault Strength</div><div class="value"><span data-count="82" data-dec="0" data-suf="%">0</span></div></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 320px">
+      <div class="glass sheen panel lift reveal" style="min-height:440px; display:flex; flex-direction:column">
+        <div class="panel-head"><h3>Liquidity Map · EURUSD</h3><span class="badge gold">glowing strata</span></div>
+        <div style="flex:1; position:relative; min-height:360px">
+          <canvas data-chart data-symbol="EURUSD" data-overlay="liquidity" style="width:100%;height:100%;position:absolute;inset:0"></canvas>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--crimson)"></i> Buy-side · high</span>
+          <span><i style="background:var(--steel)"></i> Sell-side</span>
+          <span><i style="background:var(--violet)"></i> Equal highs/lows</span>
+          <span><i style="background:var(--gold)"></i> Aged pool</span>
+        </div>
+      </div>
+
+      <div class="grid reveal" style="grid-template-rows:auto 1fr; gap:18px">
+        <div class="glass panel refract lift">
+          <div class="panel-head"><h3>Priority Score</h3></div>
+          <div style="display:flex; justify-content:center"><canvas id="prioRing" style="width:140px;height:140px"></canvas></div>
+          <p class="serif" style="text-align:center; color:var(--ink-dim); font-size:1.05rem; margin-top:6px">Buy-side liquidity above resting — high magnetism toward 1.0892.</p>
+        </div>
+        <div class="glass panel refract lift">
+          <div class="panel-head"><h3>Liquidity Strength</h3></div>
+          <div class="meter-list">
+            <div class="meter"><span>1.0892 BSL</span><div class="bar"><i style="width:90%"></i></div><b>90</b></div>
+            <div class="meter"><span>1.0935 BSL</span><div class="bar"><i style="width:64%; --c:var(--violet)"></i></div><b>64</b></div>
+            <div class="meter"><span>1.0808 SSL</span><div class="bar"><i style="width:78%; --c:var(--steel)"></i></div><b>78</b></div>
+            <div class="meter"><span>1.0760 SSL</span><div class="bar"><i style="width:48%; --c:var(--gold)"></i></div><b>48</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid cols-2" style="margin-top:18px">
+      <div class="glass panel lift reveal">
+        <div class="panel-head"><h3>Sweep History</h3><span class="hint">most recent first</span></div>
+        <table class="tbl">
+          <thead><tr><th>Level</th><th>Type</th><th>Swept</th><th>Reaction</th><th>Age</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">1.0846</td><td><span class="badge bull">BSL</span></td><td class="muted">09:12</td><td class="bull">Reversed</td><td class="muted">2h</td></tr>
+            <tr><td class="mono">2401.0</td><td><span class="badge bear">SSL</span></td><td class="muted">08:40</td><td class="bear">Continued</td><td class="muted">3h</td></tr>
+            <tr><td class="mono">1.0808</td><td><span class="badge bear">SSL</span></td><td class="muted">04:22</td><td class="bull">Reversed</td><td class="muted">7h</td></tr>
+            <tr><td class="mono">2360.0</td><td><span class="badge bull">BSL</span></td><td class="muted">01:05</td><td class="bull">Reversed</td><td class="muted">10h</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="glass panel lift reveal">
+        <div class="panel-head"><h3>Liquidity Age</h3><span class="hint">older pools carry weight</span></div>
+        <ul class="age-list">
+          <li><span class="mono">1.0892 BSL</span><div class="agebar"><i style="width:30%"></i></div><b class="gold">fresh · 4h</b></li>
+          <li><span class="mono">1.0935 BSL</span><div class="agebar"><i style="width:62%"></i></div><b>2d</b></li>
+          <li><span class="mono">1.0760 SSL</span><div class="agebar"><i style="width:88%"></i></div><b class="crimson">aged · 9d</b></li>
+          <li><span class="mono">2348.0 SSL</span><div class="agebar"><i style="width:74%"></i></div><b>5d</b></li>
+        </ul>
+      </div>
+    </div>
+
+  </main></div></div>
+
+  <style>
+    .legend { display:flex; gap:20px; flex-wrap:wrap; padding-top:14px; margin-top:12px; border-top:1px solid var(--glass-border); font-size:0.78rem; color:var(--muted); }
+    .legend i { display:inline-block; width:14px; height:6px; border-radius:3px; margin-right:6px; vertical-align:middle; box-shadow:0 0 8px currentColor; }
+    .meter-list { display:flex; flex-direction:column; gap:14px; }
+    .meter { display:grid; grid-template-columns:90px 1fr 34px; align-items:center; gap:12px; font-size:0.82rem; color:var(--muted); }
+    .meter b { color:var(--ink); text-align:right; }
+    .bar { height:7px; border-radius:999px; background:rgba(0,0,0,0.35); overflow:hidden; }
+    .bar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg, var(--crimson), var(--c, var(--crimson))); box-shadow:0 0 12px rgba(192,24,49,0.4); }
+    .age-list { list-style:none; display:flex; flex-direction:column; gap:16px; }
+    .age-list li { display:grid; grid-template-columns:110px 1fr 80px; align-items:center; gap:12px; font-size:0.82rem; }
+    .agebar { height:6px; border-radius:999px; background:rgba(0,0,0,0.35); overflow:hidden; }
+    .agebar i { display:block; height:100%; background:linear-gradient(90deg, var(--gold), var(--crimson)); }
+    .age-list b { text-align:right; color:var(--ink); }
+    @media (max-width:980px){ .grid[style*="320px"]{ grid-template-columns:1fr !important; } }
+  </style>
+
+  <script src="../js/core.js"></script>
+  <script>
+    document.addEventListener('sanctum:ready', () => SANCTUM.ring(document.getElementById('prioRing'), 82, '#c9a86a', 'Priority'));
+  </script>
+</body>
+</html>

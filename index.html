@@ -1,288 +1,180 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Azeghor — Yapay Zekâ Tabanlı Borsa Analiz Botu</title>
-  <meta name="description" content="Azeghor, yapay zekâ ile piyasaları gerçek zamanlı analiz eder, sinyaller üretir ve daha akıllı kararlar vermeni sağlar. Erken erişim için kaydol." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <title>Azeghor · Command Center</title>
+  <meta name="description" content="Azeghor — a private AI trading sanctum for EURUSD & XAUUSD intelligence." />
+  <link rel="stylesheet" href="css/app.css" />
 </head>
-<body>
-  <!-- Background layers -->
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow" aria-hidden="true"></div>
-  <div class="bg-noise" aria-hidden="true"></div>
+<body data-page="index">
+  <canvas id="ambient"></canvas>
+  <div class="bg-cathedral"></div>
+  <div class="bg-arches"></div>
+  <div class="bg-grain"></div>
+  <div class="bg-vignette"></div>
 
-  <!-- Navbar -->
-  <header class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="#top" class="brand" aria-label="Azeghor">
-        <span class="brand-mark">A</span>
-        <span class="brand-name">azeghor</span>
-      </a>
-      <nav class="nav-links" aria-label="Ana menü">
-        <a href="#features">Özellikler</a>
-        <a href="#how">Nasıl çalışır</a>
-        <a href="#pricing">Fiyatlandırma</a>
-        <a href="#faq">SSS</a>
-      </nav>
-      <div class="nav-actions">
-        <a href="#" class="btn btn-ghost">Giriş yap</a>
-        <a href="#access" class="btn btn-primary">Erken erişim</a>
-      </div>
-      <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
+  <div class="shell">
+    <div class="stage">
+      <main class="content">
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-orb">
-        <canvas id="orb"></canvas>
-      </div>
-
-      <div class="hero-content">
-        <span class="pill">
-          <span class="pill-dot"></span>
-          Yapay zekâ destekli piyasa analizi
-        </span>
-        <h1 class="hero-title">
-          Erken erişim<span class="accent">.</span>
-        </h1>
-        <p class="hero-sub">
-          Azeghor; hisse, kripto ve endeksleri gerçek zamanlı tarar, yapay zekâ ile
-          sinyal üretir ve riskini yönetmene yardım eder. Daha akıllı al-sat,
-          tek bir akışta.
-        </p>
-
-        <form class="access-form" id="accessForm" novalidate>
-          <input type="email" id="email" class="access-input" placeholder="E-posta adresin" autocomplete="email" required />
-          <button type="submit" class="btn btn-primary btn-lg">Listeye katıl</button>
-        </form>
-        <p class="form-note" id="formNote">Spam yok. İstediğin zaman çıkabilirsin.</p>
-
-        <div class="hero-stats">
-          <div><strong>120K+</strong><span>Analiz edilen sembol</span></div>
-          <div><strong>40ms</strong><span>Sinyal gecikmesi</span></div>
-          <div><strong>%99.9</strong><span>Çalışma süresi</span></div>
+        <div class="page-head reveal">
+          <span class="eyebrow">The Sanctum · Live</span>
+          <h1>Command Center</h1>
+          <p class="lead">An intelligence engine in perpetual vigil over the EURUSD and XAUUSD tides. The cathedral observes; you decide.</p>
         </div>
-      </div>
 
-      <div class="hero-fade" aria-hidden="true"></div>
-    </section>
-
-    <!-- Logos / trust -->
-    <section class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>BIST 100</span><span>NASDAQ</span><span>NYSE</span><span>BINANCE</span>
-        <span>FOREX</span><span>S&amp;P 500</span><span>BIST 100</span><span>NASDAQ</span>
-        <span>NYSE</span><span>BINANCE</span><span>FOREX</span><span>S&amp;P 500</span>
-      </div>
-    </section>
-
-    <!-- Features -->
-    <section class="section" id="features">
-      <div class="section-head">
-        <span class="eyebrow">Özellikler</span>
-        <h2>Piyasayı yapay zekâ ile <span class="accent">oku</span>.</h2>
-        <p>Veriyi sinyale, sinyali karara çeviren uçtan uca bir analiz motoru.</p>
-      </div>
-
-      <div class="cards">
-        <article class="card card-lg">
-          <div class="card-icon">📈</div>
-          <h3>Gerçek zamanlı sinyaller</h3>
-          <p>Fiyat hareketi, hacim ve momentum verisini saniyeler içinde tarar; al/sat/bekle sinyallerini güven skoruyla sunar.</p>
-          <div class="signal-row">
-            <span class="tag tag-buy">AL · 86%</span>
-            <span class="tag tag-hold">BEKLE · 61%</span>
-            <span class="tag tag-sell">SAT · 78%</span>
+        <!-- KPI strip -->
+        <div class="grid cols-4" style="margin-bottom:18px">
+          <div class="glass kpi lift refract reveal">
+            <div class="label"><span class="dot live"></span> Engine Confidence</div>
+            <div class="value"><span data-count="87.4" data-dec="1" data-suf="%">0%</span></div>
+            <div class="delta up">▲ regime aligned</div>
           </div>
-        </article>
-
-        <article class="card">
-          <div class="card-icon">🧠</div>
-          <h3>AI tahmin modeli</h3>
-          <p>Geçmiş veriyle eğitilmiş modeller, kısa ve orta vadeli senaryoları olasılıklarıyla gösterir.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-icon">🛡️</div>
-          <h3>Risk yönetimi</h3>
-          <p>Pozisyon büyüklüğü, stop-loss ve maksimum drawdown önerileriyle sermayeni korur.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-icon">🔔</div>
-          <h3>Akıllı uyarılar</h3>
-          <p>Telegram, e-posta ve web push ile sadece senin için anlamlı olan hareketlerde haber verir.</p>
-        </article>
-
-        <article class="card card-wide">
-          <div class="card-icon">🧩</div>
-          <h3>Portföy zekâsı</h3>
-          <p>Tüm varlıklarını tek panelde toplar; korelasyon, çeşitlendirme ve performans içgörüleri çıkarır.</p>
-          <div class="portfolio-bars">
-            <span style="--h:60%"></span><span style="--h:85%"></span><span style="--h:45%"></span>
-            <span style="--h:72%"></span><span style="--h:95%"></span><span style="--h:38%"></span>
-            <span style="--h:68%"></span><span style="--h:80%"></span>
+          <div class="glass kpi lift refract reveal">
+            <div class="label">Market Regime</div>
+            <div class="value" style="font-size:1.4rem">Trending</div>
+            <div class="delta dim">expansion · phase II</div>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- How it works -->
-    <section class="section" id="how">
-      <div class="section-head">
-        <span class="eyebrow">Nasıl çalışır</span>
-        <h2>Üç adımda <span class="accent">canlı analiz</span>.</h2>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <span class="step-no">01</span>
-          <h3>Bağla</h3>
-          <p>İzlemek istediğin piyasaları ve sembolleri seç. Azeghor veri akışını anında başlatır.</p>
+          <div class="glass kpi lift refract reveal">
+            <div class="label">Active Signals</div>
+            <div class="value"><span data-count="3" data-dec="0">0</span></div>
+            <div class="delta up">2 EURUSD · 1 XAUUSD</div>
+          </div>
+          <div class="glass kpi lift refract reveal">
+            <div class="label">Session</div>
+            <div class="value" style="font-size:1.4rem" id="kpi-session">London</div>
+            <div class="delta dim">high-liquidity window</div>
+          </div>
         </div>
-        <div class="step">
-          <span class="step-no">02</span>
-          <h3>Analiz et</h3>
-          <p>AI motoru fiyat, hacim ve haber verisini işleyerek güven skorlu sinyaller üretir.</p>
+
+        <!-- Main chart + intelligence rail -->
+        <div class="grid" style="grid-template-columns: 1fr 320px; align-items:stretch">
+          <div class="glass sheen panel reveal" style="min-height:480px; display:flex; flex-direction:column">
+            <div class="panel-head">
+              <div style="display:flex; align-items:center; gap:14px">
+                <h3 id="chartSym">EURUSD</h3>
+                <div class="seg" id="symSeg">
+                  <button class="seg-btn active" data-sym="EURUSD">EURUSD</button>
+                  <button class="seg-btn" data-sym="XAUUSD">XAUUSD</button>
+                </div>
+              </div>
+              <span class="badge gold">H1 · live</span>
+            </div>
+            <div style="flex:1; position:relative; min-height:380px">
+              <canvas data-chart data-symbol="EURUSD" id="mainChart" style="width:100%; height:100%; position:absolute; inset:0"></canvas>
+            </div>
+            <div class="chart-foot">
+              <span><span class="dot live"></span> data feed nominal</span>
+              <span class="muted">latency <b class="dim">38ms</b></span>
+              <span class="muted">candles <b class="dim">64 · H1</b></span>
+              <span class="muted">updated <b class="dim">just now</b></span>
+            </div>
+          </div>
+
+          <!-- Intelligence stack -->
+          <div class="grid reveal" style="grid-template-rows: auto auto 1fr; gap:18px">
+            <div class="glass panel refract lift">
+              <div class="panel-head"><h3>Directional Bias</h3></div>
+              <div style="display:flex; align-items:center; gap:14px">
+                <span class="badge bull" style="font-size:0.9rem; padding:8px 14px">▲ LONG</span>
+                <div>
+                  <div class="serif" style="font-size:1.1rem; color:var(--ink)">Bullish continuation</div>
+                  <div class="muted" style="font-size:0.8rem">structure favours upside</div>
+                </div>
+              </div>
+              <div class="bias-meter"><span style="width:72%"></span></div>
+              <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--muted); margin-top:6px"><span>Bear</span><span>Bull 72%</span></div>
+            </div>
+
+            <div class="glass panel refract lift" style="display:flex; gap:16px; align-items:center; justify-content:space-around">
+              <div style="text-align:center"><canvas id="confRing" style="width:108px;height:108px"></canvas><div class="ring-cap">Confidence</div></div>
+              <div style="text-align:center"><canvas id="probRing" style="width:108px;height:108px"></canvas><div class="ring-cap">Probability</div></div>
+            </div>
+
+            <div class="glass panel refract lift">
+              <div class="panel-head"><h3>Read</h3></div>
+              <ul class="readout">
+                <li><span>Trend state</span><b class="crimson">Expansion</b></li>
+                <li><span>Volatility</span><b>Elevated</b></li>
+                <li><span>Liquidity</span><b>Buy-side resting</b></li>
+                <li><span>Key level</span><b class="mono">1.0892</b></li>
+                <li><span>Invalidation</span><b class="mono">1.0808</b></li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <div class="step">
-          <span class="step-no">03</span>
-          <h3>Harekete geç</h3>
-          <p>Uyarıları al, senaryoları gör, riskini yönet ve kararını ver.</p>
+
+        <!-- Dual symbol summary -->
+        <div class="grid cols-2" style="margin-top:18px">
+          <div class="glass panel lift refract reveal">
+            <div class="panel-head"><h3>EURUSD · Dossier</h3><span class="badge bull">▲ Long</span></div>
+            <div class="dossier">
+              <div><span class="muted">Confidence</span><b>87%</b></div>
+              <div><span class="muted">Regime</span><b>Trending</b></div>
+              <div><span class="muted">RR target</span><b>1 : 3.2</b></div>
+              <div><span class="muted">Session edge</span><b class="gold">High</b></div>
+            </div>
+            <canvas class="spark" id="sparkEU" style="width:100%;height:60px;margin-top:14px"></canvas>
+          </div>
+          <div class="glass panel lift refract reveal">
+            <div class="panel-head"><h3>XAUUSD · Dossier</h3><span class="badge bear">▼ Short</span></div>
+            <div class="dossier">
+              <div><span class="muted">Confidence</span><b>79%</b></div>
+              <div><span class="muted">Regime</span><b>Distribution</b></div>
+              <div><span class="muted">RR target</span><b>1 : 2.6</b></div>
+              <div><span class="muted">Session edge</span><b class="gold">Medium</b></div>
+            </div>
+            <canvas class="spark" id="sparkXAU" style="width:100%;height:60px;margin-top:14px"></canvas>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Pricing -->
-    <section class="section" id="pricing">
-      <div class="section-head">
-        <span class="eyebrow">Fiyatlandırma</span>
-        <h2>Sana uygun <span class="accent">planı</span> seç.</h2>
-        <p>Ücretsiz başla, hazır olduğunda yükselt.</p>
-      </div>
-
-      <div class="plans">
-        <article class="plan">
-          <h3 class="plan-name">Free</h3>
-          <div class="plan-price">₺0<span>/ay</span></div>
-          <ul class="plan-feats">
-            <li>5 sembol takibi</li>
-            <li>Temel sinyaller</li>
-            <li>Günlük 10 analiz</li>
-            <li>E-posta uyarıları</li>
-          </ul>
-          <a href="#access" class="btn btn-outline btn-block">Başla</a>
-        </article>
-
-        <article class="plan plan-featured">
-          <span class="plan-badge">En popüler</span>
-          <h3 class="plan-name">Pro</h3>
-          <div class="plan-price">₺499<span>/ay</span></div>
-          <ul class="plan-feats">
-            <li>Sınırsız sembol</li>
-            <li>AI tahmin modeli</li>
-            <li>Gerçek zamanlı sinyaller</li>
-            <li>Telegram + web push</li>
-            <li>Risk yönetimi araçları</li>
-          </ul>
-          <a href="#access" class="btn btn-primary btn-block">Pro'ya geç</a>
-        </article>
-
-        <article class="plan">
-          <h3 class="plan-name">Premium</h3>
-          <div class="plan-price">₺1.299<span>/ay</span></div>
-          <ul class="plan-feats">
-            <li>Pro'daki her şey</li>
-            <li>Portföy zekâsı</li>
-            <li>API erişimi</li>
-            <li>Öncelikli destek</li>
-          </ul>
-          <a href="#access" class="btn btn-outline btn-block">İletişime geç</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta" id="access">
-      <div class="cta-card">
-        <h2>Azeghor'a <span class="accent">erken erişim</span> al.</h2>
-        <p>Lansman öncesi katılanlara özel avantajlar. Sınırlı kontenjan.</p>
-        <form class="access-form" id="accessForm2" novalidate>
-          <input type="email" class="access-input" placeholder="E-posta adresin" autocomplete="email" required />
-          <button type="submit" class="btn btn-primary btn-lg">Erken erişim iste</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section" id="faq">
-      <div class="section-head">
-        <span class="eyebrow">SSS</span>
-        <h2>Sık sorulan <span class="accent">sorular</span>.</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>Azeghor yatırım tavsiyesi veriyor mu?</summary>
-          <p>Hayır. Azeghor bir analiz ve karar destek aracıdır; ürettiği sinyaller yatırım tavsiyesi değildir. Kararların sorumluluğu sana aittir.</p>
-        </details>
-        <details>
-          <summary>Hangi piyasaları destekliyor?</summary>
-          <p>BIST, ABD borsaları (NASDAQ/NYSE), başlıca kripto borsaları ve forex çiftleri desteklenmektedir. Liste sürekli genişliyor.</p>
-        </details>
-        <details>
-          <summary>Verilerim güvende mi?</summary>
-          <p>Tüm bağlantılar şifrelenir, API anahtarların hiçbir zaman üçüncü taraflarla paylaşılmaz.</p>
-        </details>
-        <details>
-          <summary>Ücretsiz plan gerçekten ücretsiz mi?</summary>
-          <p>Evet. Free plan süresiz ücretsizdir, kredi kartı gerekmez.</p>
-        </details>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <span class="brand-mark">A</span>
-        <span class="brand-name">azeghor</span>
-        <p>Yapay zekâ tabanlı borsa analiz botu.</p>
-      </div>
-      <div class="footer-cols">
-        <div>
-          <h4>Ürün</h4>
-          <a href="#features">Özellikler</a>
-          <a href="#pricing">Fiyatlandırma</a>
-          <a href="#access">Erken erişim</a>
-        </div>
-        <div>
-          <h4>Şirket</h4>
-          <a href="#">Hakkımızda</a>
-          <a href="#">İletişim</a>
-          <a href="#">Blog</a>
-        </div>
-        <div>
-          <h4>Yasal</h4>
-          <a href="#">Gizlilik</a>
-          <a href="#">Kullanım şartları</a>
-          <a href="#">Sorumluluk reddi</a>
-        </div>
-      </div>
+      </main>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 Azeghor. Tüm hakları saklıdır.</span>
-      <span class="disclaimer">Yatırım tavsiyesi değildir.</span>
-    </div>
-  </footer>
+  </div>
 
-  <script src="js/script.js"></script>
+  <style>
+    .seg { display:inline-flex; background:rgba(0,0,0,0.3); border:1px solid var(--glass-border); border-radius:999px; padding:3px; }
+    .seg-btn { padding:6px 14px; border-radius:999px; font-size:0.78rem; color:var(--muted); transition:all .35s var(--ease); }
+    .seg-btn.active { background:linear-gradient(120deg, rgba(192,24,49,0.85), rgba(93,19,34,0.85)); color:var(--moonlight); }
+    .chart-foot { display:flex; gap:22px; align-items:center; padding-top:14px; margin-top:12px; border-top:1px solid var(--glass-border); font-size:0.78rem; }
+    .chart-foot .dot { display:inline-block; margin-right:6px; }
+    .bias-meter { height:7px; border-radius:999px; background:rgba(0,0,0,0.35); margin-top:16px; overflow:hidden; }
+    .bias-meter span { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg, var(--steel), var(--bull)); box-shadow:0 0 14px rgba(79,174,139,0.5); }
+    .ring-cap { font-size:0.72rem; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; margin-top:6px; }
+    .readout { list-style:none; display:flex; flex-direction:column; gap:11px; }
+    .readout li { display:flex; justify-content:space-between; font-size:0.86rem; color:var(--muted); }
+    .readout li b { color:var(--ink); }
+    .dossier { display:grid; grid-template-columns:1fr 1fr; gap:12px 18px; }
+    .dossier div { display:flex; flex-direction:column; gap:2px; }
+    .dossier b { font-family:'Cinzel'; font-size:1.05rem; color:var(--ink); }
+    .dossier .muted { font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; }
+    @media (max-width: 980px){ .grid[style*="320px"]{ grid-template-columns:1fr !important; } }
+  </style>
+
+  <script src="js/core.js"></script>
+  <script>
+    document.addEventListener('sanctum:ready', () => {
+      const sparkData = (n, base, vol) => Array.from({length:n}, (_,i)=> base + Math.sin(i/3)*vol + (Math.random()-0.5)*vol);
+      SANCTUM.ring(document.getElementById('confRing'), 87, '#c01831');
+      SANCTUM.ring(document.getElementById('probRing'), 74, '#6f93bd');
+      SANCTUM.line(document.getElementById('sparkEU'), sparkData(40,1.086,0.004), '#4fae8b');
+      SANCTUM.line(document.getElementById('sparkXAU'), sparkData(40,2387,4), '#c45163');
+      const ks = document.getElementById('kpi-session'), st = document.getElementById('session-tick');
+      if (ks && st) { ks.textContent = st.textContent; }
+
+      // symbol switcher rebuilds main chart
+      const seg = document.getElementById('symSeg');
+      seg.addEventListener('click', e => {
+        const b = e.target.closest('.seg-btn'); if(!b) return;
+        seg.querySelectorAll('.seg-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+        const sym = b.dataset.sym; document.getElementById('chartSym').textContent = sym;
+        const old = document.getElementById('mainChart');
+        const fresh = old.cloneNode(false); fresh.dataset.symbol = sym; old.replaceWith(fresh);
+        const cfg = sym==='XAUUSD' ? {base:2387,vol:3.2,decimals:1} : {base:1.086,vol:0.0016,decimals:4};
+        new SANCTUM.Chart(fresh, cfg);
+      });
+    });
+  </script>
 </body>
 </html>
